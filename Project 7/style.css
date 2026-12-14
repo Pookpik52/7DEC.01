@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 27px;
+}
+
+.logo span {
+    color: #888;
+}
+
+.nav-right {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+/* HERO */
+
+.hero {
+    height: 100vh;
+    padding: 110px 7% 40px;
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(90px, 15vw, 190px);
+    line-height: .92;
+    letter-spacing: -3px;
+    margin-top: 25px;
+    text-shadow: 5px 4px 6px rgba(0,0,0,0.5);
+}
+
+.hero h1 span,
+.section-header h2 span {
+    color: #777;
+}
+
+.hero-description {
+    margin-top: 40px;
+    color: #999;
+    line-height: 1.8;
+}
+
+.hero-bottom {
+    margin-top: 150px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+/* MEMBERS */
+
+.members-section {
+    padding: 100px 7%;
+    border-top: 1px solid #252525;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 55px;
+    margin-top: 8px;
+}
+
+#member-count {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* MEMBER CARD */
+
+.member-card {
+    background: #111;
+    border: 1px solid #252525;
+    cursor: pointer;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.member-card:hover {
+    transform: translateY(-7px);
+    border-color: #777;
+}
+
+.member-image {
+    height: 300px;
+    background: linear-gradient(145deg, #333, #111);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.member-card:hover .member-image img {
+    transform: scale(1.06);
+}
+
+.member-initial {
+    font-family: 'Anton', sans-serif;
+    font-size: 90px;
+    color: #555;
+}
+
+.member-details {
+    padding: 22px;
+}
+
+.member-number {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.member-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.member-role {
+    font-size: 11px;
+    color: #888;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.view-profile {
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #252525;
+    padding: 80px 7%;
+}
+
+footer h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(65px, 10vw, 120px);
+    line-height: .9;
+}
+
+footer p {
+    color: #888;
+    margin-top: 20px;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+footer span {
+    display: block;
+    margin-top: 70px;
+    color: #555;
+    font-size: 10px;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 100%;
+    max-width: 800px;
+    background: #111;
+    border: 1px solid #333;
+    position: relative;
+    transform: translateY(30px);
+    transition: .3s;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 5;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+.modal-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+}
+
+.modal-image {
+    min-height: 430px;
+    background: linear-gradient(145deg, #444, #111);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-image span {
+    font-family: 'Anton', sans-serif;
+    font-size: 120px;
+    color: #777;
+}
+
+.modal-info {
+    padding: 65px 35px 35px;
+}
+
+.modal-info h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 48px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.modal-role {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.modal-bio {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.divider {
+    height: 1px;
+    background: #292929;
+    margin: 25px 0;
+}
+
+.genre {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    border: 1px solid #333;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.social-links a:hover {
+    background: white;
+    color: black;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .member-image {
+        height: 220px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .modal-image {
+        min-height: 200px;
+        max-height: 250px;
+    }
+
+    .modal-info {
+        padding: 30px 22px;
+    }
+
+    .modal-info h2 {
+        font-size: 38px;
+    }
+
+    .section-header h2 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .members-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .member-image {
+        height: 170px;
+    }
+
+    .member-name {
+        font-size: 25px;
+    }
+
+    .member-details {
+        padding: 13px;
+    }
+
+    .nav-right {
+        font-size: 8px;
+    }
+}
